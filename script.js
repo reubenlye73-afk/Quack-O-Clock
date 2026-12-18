@@ -43,18 +43,40 @@ const dailyItems = {
 const timezoneSelect = document.getElementById("timezone");
 const themeSelect = document.getElementById("theme");
 const countdownDisplay = document.getElementById("countdown");
+const modal = document.getElementById("settings-modal");
+const openSettingsButton = document.getElementById("open-settings");
+const closeSettingsButton = document.getElementById("close-settings");
 
-function getSavedTimezone() {
-  return localStorage.getItem("quackTimezone") || "local";
-}
-
-function getSavedTheme() {
-  return localStorage.getItem("quackTheme") || "light";
-}
-
-timezoneSelect.value = getSavedTimezone();
-themeSelect.value = getSavedTheme();
+timezoneSelect.value = localStorage.getItem("quackTimezone") || "local";
+themeSelect.value = localStorage.getItem("quackTheme") || "light";
 document.body.classList.toggle("dark", themeSelect.value === "dark");
+
+function openSettings() {
+  modal.hidden = false;
+  document.body.classList.add("modal-open");
+  closeSettingsButton.focus();
+}
+
+function closeSettings() {
+  modal.hidden = true;
+  document.body.classList.remove("modal-open");
+  openSettingsButton.focus();
+}
+
+openSettingsButton.addEventListener("click", openSettings);
+closeSettingsButton.addEventListener("click", closeSettings);
+
+modal.addEventListener("click", (event) => {
+  if (event.target === modal) {
+    closeSettings();
+  }
+});
+
+document.addEventListener("keydown", (event) => {
+  if (event.key === "Escape" && !modal.hidden) {
+    closeSettings();
+  }
+});
 
 function getTimezone() {
   if (timezoneSelect.value === "local") {
@@ -99,8 +121,7 @@ function getTodaysRandomItem(items, category, dateKey) {
 }
 
 function updateDailyItems() {
-  const timezone = getTimezone();
-  const dateKey = getDateKey(Date.now(), timezone);
+  const dateKey = getDateKey(Date.now(), getTimezone());
 
   document.getElementById("goal").textContent =
     getTodaysRandomItem(dailyItems.goal, "goal", dateKey);
@@ -140,15 +161,16 @@ function findNextMidnight(timezone) {
 }
 
 function updateCountdown() {
-  const nextMidnight = findNextMidnight(getTimezone());
-  const remaining = Math.max(0, nextMidnight - Date.now());
+  const remaining = Math.max(
+    0,
+    findNextMidnight(getTimezone()) - Date.now()
+  );
 
-  const hours = Math.floor(remaining / (1000 * 60 * 60));
-  const minutes = Math.floor((remaining % (1000 * 60 * 60)) / (1000 * 60));
-  const seconds = Math.floor((remaining % (1000 * 60)) / 1000);
+  const hours = Math.floor(remaining / 3600000);
+  const minutes = Math.floor((remaining % 3600000) / 60000);
+  const seconds = Math.floor((remaining % 60000) / 1000);
 
-  countdownDisplay.textContent =
-    `${hours}h ${minutes}m ${seconds}s`;
+  countdownDisplay.textContent = `${hours}h ${minutes}m ${seconds}s`;
 }
 
 timezoneSelect.addEventListener("change", () => {
