@@ -1,0 +1,90 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 24px;
+  background: #fff9e8;
+  color: #343024;
+  font-family: Arial, sans-serif;
+}
+
+header {
+  max-width: 700px;
+  margin: 30px auto;
+  text-align: center;
+}
+
+.little-title {
+  color: #7b6b42;
+  font-size: 0.95rem;
+}
+
+h1 {
+  margin: 10px 0;
+  color: #315d48;
+  font-size: clamp(2.2rem, 7vw, 3.5rem);
+}
+
+header > p:last-child {
+  color: #625c4d;
+}
+
+main {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  max-width: 760px;
+  margin: 0 auto;
+}
+
+.card {
+  padding: 22px;
+  border: 2px solid #eadfbf;
+  border-radius: 18px;
+  background: #ffffff;
+  box-shadow: 0 5px 12px #66552b12;
+}
+
+.card h2 {
+  margin-top: 0;
+  color: #315d48;
+  font-size: 1.2rem;
+}
+
+.card p {
+  line-height: 1.6;
+}
+
+.goal {
+  background: #fff3cb;
+}
+
+.cheer {
+  background: #eaf5e9;
+}
+
+.joke {
+  background: #eaf3fb;
+}
+
+.question {
+  background: #f5edfa;
+}
+
+footer {
+  margin: 30px auto 10px;
+  color: #625c4d;
+  text-align: center;
+}
+
+@media (max-width: 560px) {
+  body {
+    padding: 16px;
+  }
+
+  main {
+    grid-template-columns: 1fr;
+  }
+}
