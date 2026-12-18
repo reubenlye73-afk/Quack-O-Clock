@@ -11,6 +11,7 @@
     <p class="little-title">A little boost from your duck friend</p>
     <h1>Quack O’Clock 🦆</h1>
     <p>Small goals, cheerful thoughts, and a daily quack.</p>
+    <a class="settings-button" href="#settings">⚙️ Settings</a>
   </header>
 
   <main>
@@ -40,8 +41,9 @@
       <p id="question"></p>
     </section>
 
-    <section class="card settings">
+    <section class="card settings" id="settings">
       <h2>⚙️ Settings</h2>
+
       <label for="timezone">Choose your time zone:</label>
       <select id="timezone">
         <option value="local">Use my device’s time zone</option>
@@ -56,7 +58,7 @@
         <option value="UTC">UTC</option>
       </select>
 
-      <label class="theme-label" for="theme">Theme:</label>
+      <label for="theme">Theme:</label>
       <select id="theme">
         <option value="light">Sunny pond</option>
         <option value="dark">Night pond</option>
