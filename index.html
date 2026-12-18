@@ -14,6 +14,12 @@
   </header>
 
   <main>
+    <section class="card countdown">
+      <h2>⏰ Next duck update</h2>
+      <p id="countdown">Loading…</p>
+      <p class="small-text">Your daily items change at midnight in your selected time zone.</p>
+    </section>
+
     <section class="card goal">
       <h2>🎯 Goal of the Day</h2>
       <p id="goal"></p>
@@ -32,6 +38,29 @@
     <section class="card question">
       <h2>💭 Question of the Day</h2>
       <p id="question"></p>
+    </section>
+
+    <section class="card settings">
+      <h2>⚙️ Settings</h2>
+      <label for="timezone">Choose your time zone:</label>
+      <select id="timezone">
+        <option value="local">Use my device’s time zone</option>
+        <option value="America/Los_Angeles">Pacific Time</option>
+        <option value="America/Denver">Mountain Time</option>
+        <option value="America/Chicago">Central Time</option>
+        <option value="America/New_York">Eastern Time</option>
+        <option value="Europe/London">United Kingdom</option>
+        <option value="Europe/Paris">Central Europe</option>
+        <option value="Asia/Tokyo">Japan</option>
+        <option value="Australia/Sydney">Eastern Australia</option>
+        <option value="UTC">UTC</option>
+      </select>
+
+      <label class="theme-label" for="theme">Theme:</label>
+      <select id="theme">
+        <option value="light">Sunny pond</option>
+        <option value="dark">Night pond</option>
+      </select>
     </section>
   </main>
 
