@@ -2,12 +2,33 @@
   box-sizing: border-box;
 }
 
+:root {
+  color-scheme: light;
+  --page: #fff9e8;
+  --text: #343024;
+  --muted: #625c4d;
+  --green: #315d48;
+  --card: #ffffff;
+  --border: #eadfbf;
+}
+
+body.dark {
+  color-scheme: dark;
+  --page: #1e2925;
+  --text: #f4f0e5;
+  --muted: #c5c1b5;
+  --green: #a9d6b5;
+  --card: #2c3933;
+  --border: #4c5b50;
+}
+
 body {
   margin: 0;
   padding: 24px;
-  background: #fff9e8;
-  color: #343024;
+  background: var(--page);
+  color: var(--text);
   font-family: Arial, sans-serif;
+  transition: background 0.2s, color 0.2s;
 }
 
 header {
@@ -17,18 +38,19 @@ header {
 }
 
 .little-title {
-  color: #7b6b42;
+  color: var(--muted);
   font-size: 0.95rem;
 }
 
 h1 {
   margin: 10px 0;
-  color: #315d48;
+  color: var(--green);
   font-size: clamp(2.2rem, 7vw, 3.5rem);
 }
 
-header > p:last-child {
-  color: #625c4d;
+header > p:last-child,
+.small-text {
+  color: var(--muted);
 }
 
 main {
@@ -41,15 +63,15 @@ main {
 
 .card {
   padding: 22px;
-  border: 2px solid #eadfbf;
+  border: 2px solid var(--border);
   border-radius: 18px;
-  background: #ffffff;
+  background: var(--card);
   box-shadow: 0 5px 12px #66552b12;
 }
 
 .card h2 {
   margin-top: 0;
-  color: #315d48;
+  color: var(--green);
   font-size: 1.2rem;
 }
 
@@ -73,9 +95,42 @@ main {
   background: #f5edfa;
 }
 
+body.dark .goal,
+body.dark .cheer,
+body.dark .joke,
+body.dark .question {
+  background: var(--card);
+}
+
+.countdown,
+.settings {
+  grid-column: 1 / -1;
+}
+
+.small-text {
+  font-size: 0.9rem;
+}
+
+.settings label {
+  display: block;
+  margin: 14px 0 6px;
+  font-weight: bold;
+}
+
+.settings select {
+  width: 100%;
+  max-width: 400px;
+  padding: 10px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--page);
+  color: var(--text);
+  font: inherit;
+}
+
 footer {
   margin: 30px auto 10px;
-  color: #625c4d;
+  color: var(--muted);
   text-align: center;
 }
 
@@ -86,5 +141,10 @@ footer {
 
   main {
     grid-template-columns: 1fr;
+  }
+
+  .countdown,
+  .settings {
+    grid-column: auto;
   }
 }
