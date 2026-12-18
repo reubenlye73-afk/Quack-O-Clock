@@ -40,26 +40,132 @@ const dailyItems = {
   ]
 };
 
-const now = new Date();
-const localMidnight = new Date(
-  now.getFullYear(),
-  now.getMonth(),
-  now.getDate()
-);
-const dayNumber = Math.floor(localMidnight.getTime() / 86400000);
+const timezoneSelect = document.getElementById("timezone");
+const themeSelect = document.getElementById("theme");
+const countdownDisplay = document.getElementById("countdown");
 
-function getTodaysItem(items) {
-  return items[dayNumber % items.length];
+function getSavedTimezone() {
+  return localStorage.getItem("quackTimezone") || "local";
 }
 
-document.getElementById("goal").textContent =
-  getTodaysItem(dailyItems.goal);
+function getSavedTheme() {
+  return localStorage.getItem("quackTheme") || "light";
+}
 
-document.getElementById("encouragement").textContent =
-  getTodaysItem(dailyItems.encouragement);
+timezoneSelect.value = getSavedTimezone();
+themeSelect.value = getSavedTheme();
+document.body.classList.toggle("dark", themeSelect.value === "dark");
 
-document.getElementById("joke").textContent =
-  getTodaysItem(dailyItems.joke);
+function getTimezone() {
+  if (timezoneSelect.value === "local") {
+    return Intl.DateTimeFormat().resolvedOptions().timeZone;
+  }
 
-document.getElementById("question").textContent =
-  getTodaysItem(dailyItems.question);
+  return timezoneSelect.value;
+}
+
+function getDateKey(timestamp, timezone) {
+  const parts = new Intl.DateTimeFormat("en-CA", {
+    timeZone: timezone,
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit"
+  }).formatToParts(new Date(timestamp));
+
+  const values = {};
+  for (const part of parts) {
+    values[part.type] = part.value;
+  }
+
+  return `${values.year}-${values.month}-${values.day}`;
+}
+
+function makeRandomGenerator(seed) {
+  return function () {
+    seed = (seed * 1664525 + 1013904223) % 4294967296;
+    return seed / 4294967296;
+  };
+}
+
+function getTodaysRandomItem(items, category, dateKey) {
+  let seed = 0;
+
+  for (const character of `${dateKey}-${category}`) {
+    seed = (seed * 31 + character.charCodeAt(0)) % 4294967296;
+  }
+
+  const random = makeRandomGenerator(seed);
+  return items[Math.floor(random() * items.length)];
+}
+
+function updateDailyItems() {
+  const timezone = getTimezone();
+  const dateKey = getDateKey(Date.now(), timezone);
+
+  document.getElementById("goal").textContent =
+    getTodaysRandomItem(dailyItems.goal, "goal", dateKey);
+
+  document.getElementById("encouragement").textContent =
+    getTodaysRandomItem(dailyItems.encouragement, "encouragement", dateKey);
+
+  document.getElementById("joke").textContent =
+    getTodaysRandomItem(dailyItems.joke, "joke", dateKey);
+
+  document.getElementById("question").textContent =
+    getTodaysRandomItem(dailyItems.question, "question", dateKey);
+}
+
+function findNextMidnight(timezone) {
+  const now = Date.now();
+  const todayKey = getDateKey(now, timezone);
+
+  let low = now;
+  let high = now + 48 * 60 * 60 * 1000;
+
+  while (getDateKey(high, timezone) === todayKey) {
+    high += 24 * 60 * 60 * 1000;
+  }
+
+  while (high - low > 1000) {
+    const middle = Math.floor((low + high) / 2);
+
+    if (getDateKey(middle, timezone) === todayKey) {
+      low = middle;
+    } else {
+      high = middle;
+    }
+  }
+
+  return high;
+}
+
+function updateCountdown() {
+  const nextMidnight = findNextMidnight(getTimezone());
+  const remaining = Math.max(0, nextMidnight - Date.now());
+
+  const hours = Math.floor(remaining / (1000 * 60 * 60));
+  const minutes = Math.floor((remaining % (1000 * 60 * 60)) / (1000 * 60));
+  const seconds = Math.floor((remaining % (1000 * 60)) / 1000);
+
+  countdownDisplay.textContent =
+    `${hours}h ${minutes}m ${seconds}s`;
+}
+
+timezoneSelect.addEventListener("change", () => {
+  localStorage.setItem("quackTimezone", timezoneSelect.value);
+  updateDailyItems();
+  updateCountdown();
+});
+
+themeSelect.addEventListener("change", () => {
+  localStorage.setItem("quackTheme", themeSelect.value);
+  document.body.classList.toggle("dark", themeSelect.value === "dark");
+});
+
+updateDailyItems();
+updateCountdown();
+
+setInterval(() => {
+  updateDailyItems();
+  updateCountdown();
+}, 1000);
