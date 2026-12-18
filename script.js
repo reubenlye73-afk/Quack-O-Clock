@@ -51,11 +51,11 @@ timezoneSelect.value = localStorage.getItem("quackTimezone") || "local";
 themeSelect.value = localStorage.getItem("quackTheme") || "light";
 document.body.classList.toggle("dark", themeSelect.value === "dark");
 
-function openSettings() {
+openSettingsButton.addEventListener("click", () => {
   modal.hidden = false;
   document.body.classList.add("modal-open");
   closeSettingsButton.focus();
-}
+});
 
 function closeSettings() {
   modal.hidden = true;
@@ -63,7 +63,6 @@ function closeSettings() {
   openSettingsButton.focus();
 }
 
-openSettingsButton.addEventListener("click", openSettings);
 closeSettingsButton.addEventListener("click", closeSettings);
 
 modal.addEventListener("click", (event) => {
